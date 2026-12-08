@@ -11,6 +11,10 @@
 ## 📖 About
 **VidaFácil** is a lightweight personal organizer that brings the essentials of daily life into one place. Plan your tasks, track your grades, stay focused with a Pomodoro timer, control your budget and keep an eye on important dates, all without sign-ups or servers. Everything runs in the browser and your data stays on your device.
 
+🔗 **Live Demo:** [https://camscaca-dev.github.io/VidaFacil
+](https://camscaca-dev.github.io/VidaFacil
+)
+
 ## ✨ Features
 - 📊 **Dashboard:** pending/completed tasks, completion progress, study sessions, hours studied, balance and monthly spending at a glance
 - ✅ **Tasks:** priorities (low, medium, high), due dates, check-off and delete
