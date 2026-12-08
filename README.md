@@ -15,8 +15,8 @@
 ](https://camscaca-dev.github.io/VidaFacil/
 )
 
-🔗 **Documentation in portuguese:** [https://camscaca-dev.github.io/VidaFacil/
-](https://camscaca-dev.github.io/VidaFacil/
+🔗 **Documentation in portuguese:** [here
+]([https://camscaca-dev.github.io/VidaFacil/](https://github.com/Camscaca-dev/VidaFacil/blob/main/Documenta%C3%A7%C3%A3o%20de%20Projeto%20-%20Vida%20F%C3%A1cil%20(PT).pdf)
 )
 
 🔗 **Documentation in english:** [https://camscaca-dev.github.io/VidaFacil/
