@@ -1,229 +1,203 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vida Fácil</title>
-    <link rel="stylesheet" href="style/style.css"></head>
+    <title>VidaFacil — Personal Hub</title>
+    <link rel="stylesheet" href="src/style.css">
+</head>
+
 <body>
-
     <aside class="sidebar">
-        <h1>🌷 Vida Fácil</h1>
-
+        <h1>VidaFacil</h1>
         <nav>
-            <button class="menu-btn active" data-page="inicio">🏠 Início</button>
-            <button class="menu-btn" data-page="tarefas">📝 Tarefas</button>
-            <button class="menu-btn" data-page="estudos">📚 Estudos</button>
-            <button class="menu-btn" data-page="pomodoro">⏱️ Cronometro</button>
-            <button class="menu-btn" data-page="financas">💰 Finanças</button>
-            <button class="menu-btn" data-page="calendario">📅 Calendário</button>
+            <button class="menu-btn active" data-page="dashboard">📊 Dashboard</button>
+            <button class="menu-btn" data-page="tasks">✅ Tasks</button>
+            <button class="menu-btn" data-page="studies">📚 Studies</button>
+            <button class="menu-btn" data-page="pomodoro">⏱️ Pomodoro</button>
+            <button class="menu-btn" data-page="finances">💰 Finances</button>
+            <button class="menu-btn" data-page="calendar">📅 Calendar</button>
         </nav>
-
-        <button id="temaBtn" class="theme-btn">🌙 Tema escuro</button>
+        <button id="temaBtn" class="theme-btn">🌙 Dark theme</button>
     </aside>
 
     <main>
-
-        <!-- INÍCIO -->
-        <section id="inicio" class="page active">
-            <header>
-                <div>
-                    <p class="small">Bem-vinda! 💗</p>
-                    <h2>Seu dia de hoje</h2>
-                    <p id="dataAtual"></p>
-                </div>
-            </header>
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="page active">
+            <h2>Dashboard</h2>
+            <p id="dataAtual"></p>
 
             <div class="cards">
                 <div class="card">
-                    <span>📝</span>
-                    <p>Tarefas pendentes</p>
+                    <span>📌</span>
+                    <p>Pending Tasks</p>
                     <strong id="totalTarefas">0</strong>
                 </div>
-
                 <div class="card">
-                    <span>📚</span>
-                    <p>Horas estudadas</p>
-                    <strong id="horasEstudadas">0h</strong>
-                </div>
-
-                <div class="card">
-                    <span>💰</span>
-                    <p>Saldo</p>
-                    <strong id="saldo">R$ 0,00</strong>
-                </div>
-
-                <div class="card">
-                    <span>🎯</span>
-                    <p>Tarefas concluídas</p>
+                    <span>✔️</span>
+                    <p>Completed Tasks</p>
                     <strong id="tarefasConcluidas">0</strong>
+                </div>
+                <div class="card">
+                    <span>🍅</span>
+                    <p>Pomodoro Sessions</p>
+                    <strong id="sessoesEstudo">0</strong>
+                </div>
+                <div class="card">
+                    <span>💵</span>
+                    <p>Current Balance</p>
+                    <strong id="saldo">$0.00</strong>
                 </div>
             </div>
 
             <div class="dashboard-grid">
-
                 <div class="panel">
                     <div class="panel-title">
-                        <h3>📌 Próximas tarefas</h3>
-                        <button onclick="abrirPagina('tarefas')">Ver todas</button>
+                        <h3>Upcoming Tasks</h3>
+                        <button type="button" onclick="abrirPagina('tasks')">View all</button>
                     </div>
-
                     <div id="tarefasDashboard"></div>
                 </div>
 
                 <div class="panel">
-                    <h3>📊 Resumo</h3>
-
+                    <h3>Progress & Summary</h3>
                     <div class="progress-container">
                         <div class="progress-info">
-                            <span>Progresso das tarefas</span>
+                            <span>Task Completion</span>
                             <span id="porcentagemTarefas">0%</span>
                         </div>
-
                         <div class="progress">
                             <div id="barraTarefas"></div>
                         </div>
                     </div>
 
                     <div class="mini-info">
-                        <span>📚 Sessões de estudo</span>
-                        <strong id="sessoesEstudo">0</strong>
+                        <span>Estimated Study Time</span>
+                        <strong id="horasEstudadas">0h</strong>
                     </div>
 
                     <div class="mini-info">
-                        <span>💸 Gastos este mês</span>
-                        <strong id="gastosMes">R$ 0,00</strong>
+                        <span>Monthly Expenses</span>
+                        <strong id="gastosMes">$0.00</strong>
                     </div>
                 </div>
-
             </div>
         </section>
 
-
-        <!-- TAREFAS -->
-        <section id="tarefas" class="page">
-            <h2>📝 Minhas tarefas</h2>
-            <p class="subtitle">Organize tudo que você precisa fazer.</p>
+        <!-- TASKS -->
+        <section id="tasks" class="page">
+            <h2>Tasks</h2>
+            <p class="subtitle">Organize your daily to-dos by priority and due date.</p>
 
             <div class="form-box">
-                <input type="text" id="tarefaInput" placeholder="Nome da tarefa">
-                
+                <input type="text" id="tarefaInput" placeholder="Task name">
                 <select id="prioridadeInput">
-                    <option value="baixa">Prioridade baixa</option>
-                    <option value="media">Prioridade média</option>
-                    <option value="alta">Prioridade alta</option>
+                    <option value="low">Low</option>
+                    <option value="medium">Medium</option>
+                    <option value="high">High</option>
                 </select>
-
                 <input type="date" id="prazoInput">
-
-                <button onclick="adicionarTarefa()">Adicionar</button>
-            </div>
-
-            <div id="listaTarefas" class="task-list"></div>
-        </section>
-
-
-        <!-- ESTUDOS -->
-        <section id="estudos" class="page">
-            <h2>📚 Estudos</h2>
-            <p class="subtitle">Organize suas matérias e calcule suas notas.</p>
-
-            <div class="form-box">
-                <input type="text" id="materiaInput" placeholder="Matéria">
-                <input type="number" id="notaInput" placeholder="Nota" min="0" max="10" step="0.1">
-                <input type="number" id="pesoInput" placeholder="Peso" min="1">
-                <button onclick="adicionarNota()">Adicionar nota</button>
+                <button type="button" onclick="adicionarTarefa()">Add Task</button>
             </div>
 
             <div class="panel">
-                <h3>📊 Minhas notas</h3>
-                <div id="listaNotas"></div>
-
-                <div class="media-box">
-                    <span>Média geral</span>
-                    <strong id="mediaGeral">0,0</strong>
-                </div>
+                <h3>Task List</h3>
+                <div id="listaTarefas"></div>
             </div>
         </section>
 
+        <!-- STUDIES -->
+        <section id="studies" class="page">
+            <h2>Studies</h2>
+            <p class="subtitle">Track subjects, grades, and weighted averages.</p>
+
+            <div class="form-box">
+                <input type="text" id="materiaInput" placeholder="Subject">
+                <input type="number" id="notaInput" placeholder="Grade (0-10)" min="0" max="10" step="0.1">
+                <input type="number" id="pesoInput" placeholder="Weight (default 1)" min="0.1" step="0.1">
+                <button type="button" onclick="adicionarNota()">Add Grade</button>
+            </div>
+
+            <div class="panel">
+                <h3>Recorded Grades</h3>
+                <div id="listaNotas"></div>
+                <div class="media-box">
+                    <span>Weighted Average</span>
+                    <strong id="mediaGeral">0.0</strong>
+                </div>
+            </div>
+        </section>
 
         <!-- POMODORO -->
         <section id="pomodoro" class="page">
-            <h2>⏱️ Cronômetro Pomodoro</h2>
-            <p class="subtitle">Concentre-se por alguns minutos e faça pausas.</p>
+            <h2>Pomodoro</h2>
+            <p class="subtitle">Stay focused in 25-minute intervals.</p>
 
             <div class="pomodoro">
-                <div class="timer" id="timer">25:00</div>
-
-                <p id="statusPomodoro">Hora de focar! 📚</p>
-
+                <p id="statusPomodoro" class="small">Time to focus! 📚</p>
+                <div id="timer" class="timer">25:00</div>
                 <div class="timer-buttons">
-                    <button onclick="iniciarPomodoro()">▶ Iniciar</button>
-                    <button onclick="pausarPomodoro()">⏸ Pausar</button>
-                    <button onclick="resetarPomodoro()">↻ Reiniciar</button>
+                    <button type="button" onclick="iniciarPomodoro()">Start</button>
+                    <button type="button" onclick="pausarPomodoro()">Pause</button>
+                    <button type="button" onclick="resetarPomodoro()">Reset</button>
                 </div>
-
-                <p>Sessões concluídas: <strong id="contadorSessoes">0</strong></p>
+                <p class="small">Completed sessions: <strong id="contadorSessoes">0</strong></p>
             </div>
         </section>
 
-
-        <!-- FINANÇAS -->
-        <section id="financas" class="page">
-            <h2>💰 Finanças</h2>
-            <p class="subtitle">Controle suas entradas e seus gastos.</p>
+        <!-- FINANCES -->
+        <section id="finances" class="page">
+            <h2>Finances</h2>
+            <p class="subtitle">Monitor your income, expenses, and net balance.</p>
 
             <div class="finance-cards">
                 <div class="finance-card">
-                    <span>💵 Entradas</span>
-                    <strong id="entradas">R$ 0,00</strong>
+                    <span>Income</span>
+                    <strong id="entradas" class="entrada">$0.00</strong>
                 </div>
-
                 <div class="finance-card">
-                    <span>💸 Gastos</span>
-                    <strong id="gastos">R$ 0,00</strong>
+                    <span>Expenses</span>
+                    <strong id="gastos" class="saida">$0.00</strong>
                 </div>
-
                 <div class="finance-card">
-                    <span>💰 Saldo</span>
-                    <strong id="saldoFinanceiro">R$ 0,00</strong>
+                    <span>Balance</span>
+                    <strong id="saldoFinanceiro">$0.00</strong>
                 </div>
             </div>
 
             <div class="form-box">
-                <input type="text" id="descricaoFinanceira" placeholder="Descrição">
-                <input type="number" id="valorFinanceiro" placeholder="Valor" step="0.01">
-
+                <input type="text" id="descricaoFinanceira" placeholder="Description">
+                <input type="number" id="valorFinanceiro" placeholder="Amount" min="0.01" step="0.01">
                 <select id="tipoFinanceiro">
-                    <option value="entrada">Entrada</option>
-                    <option value="saida">Gasto</option>
+                    <option value="entrada">Income</option>
+                    <option value="saida">Expense</option>
                 </select>
-
-                <button onclick="adicionarMovimentacao()">Adicionar</button>
+                <button type="button" onclick="adicionarMovimentacao()">Add Entry</button>
             </div>
 
             <div class="panel">
-                <h3>📋 Movimentações</h3>
+                <h3>Transactions</h3>
                 <div id="listaFinanceira"></div>
             </div>
         </section>
 
-
-        <!-- CALENDÁRIO -->
-        <section id="calendario" class="page">
-            <h2>📅 Calendário</h2>
-            <p class="subtitle">Veja seus compromissos e prazos.</p>
+        <!-- CALENDAR -->
+        <section id="calendar" class="page">
+            <h2>Calendar</h2>
+            <p class="subtitle">Keep track of upcoming dates and events.</p>
 
             <div class="calendar-box">
                 <input type="date" id="dataCalendario">
-                <input type="text" id="eventoCalendario" placeholder="Evento ou compromisso">
-                <button onclick="adicionarEvento()">Adicionar</button>
+                <input type="text" id="eventoCalendario" placeholder="Event name">
+                <button type="button" onclick="adicionarEvento()">Add Event</button>
             </div>
 
             <div id="listaEventos"></div>
         </section>
-
     </main>
 
-    <script src="script/script.js"></script></body>
+    <script src="src/script.js"></script>
+</body>
+
 </html>
