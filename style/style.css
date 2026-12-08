@@ -235,17 +235,17 @@ button:hover {
     font-size: 12px;
 }
 
-.baixa {
+.low {
     background: #e4f5e7;
     color: #34723d;
 }
 
-.media {
+.medium {
     background: #fff2ce;
     color: #80671e;
 }
 
-.alta {
+.high {
     background: #f9dddd;
     color: #9b3535;
 }
@@ -454,7 +454,7 @@ button:hover {
     }
 }
 
-/* TEMA ESCURO */
+/* DARK THEME */
 
 body.dark {
     --fundo: #17151b;
