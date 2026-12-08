@@ -15,6 +15,14 @@
 ](https://camscaca-dev.github.io/VidaFacil/
 )
 
+🔗 **Documentation in portuguese:** [https://camscaca-dev.github.io/VidaFacil/
+](https://camscaca-dev.github.io/VidaFacil/
+)
+
+🔗 **Documentation in english:** [https://camscaca-dev.github.io/VidaFacil/
+](https://camscaca-dev.github.io/VidaFacil/
+)
+
 ## ✨ Features
 - 📊 **Dashboard:** pending/completed tasks, completion progress, study sessions, hours studied, balance and monthly spending at a glance
 - ✅ **Tasks:** priorities (low, medium, high), due dates, check-off and delete
