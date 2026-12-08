@@ -1,5 +1,5 @@
 // ===============================
-// NAVEGAÇÃO
+// NAVIGATION
 // ===============================
 
 const botoesMenu = document.querySelectorAll(".menu-btn");
@@ -31,13 +31,13 @@ function abrirPagina(nome) {
 
 
 // ===============================
-// DATA
+// DATE
 // ===============================
 
 const hoje = new Date();
 
 document.getElementById("dataAtual").textContent =
-    hoje.toLocaleDateString("pt-BR", {
+    hoje.toLocaleDateString("en-US", {
         weekday: "long",
         day: "numeric",
         month: "long",
@@ -46,14 +46,14 @@ document.getElementById("dataAtual").textContent =
 
 
 // ===============================
-// TEMA
+// THEME
 // ===============================
 
 const temaBtn = document.getElementById("temaBtn");
 
 if (localStorage.getItem("tema") === "dark") {
     document.body.classList.add("dark");
-    temaBtn.textContent = "☀️ Tema claro";
+    temaBtn.textContent = "☀️ Light theme";
 }
 
 temaBtn.addEventListener("click", () => {
@@ -61,16 +61,16 @@ temaBtn.addEventListener("click", () => {
 
     if (document.body.classList.contains("dark")) {
         localStorage.setItem("tema", "dark");
-        temaBtn.textContent = "☀️ Tema claro";
+        temaBtn.textContent = "☀️ Light theme";
     } else {
         localStorage.setItem("tema", "light");
-        temaBtn.textContent = "🌙 Tema escuro";
+        temaBtn.textContent = "🌙 Dark theme";
     }
 });
 
 
 // ===============================
-// TAREFAS
+// TASKS
 // ===============================
 
 let tarefas = JSON.parse(localStorage.getItem("tarefas")) || [];
@@ -85,7 +85,7 @@ function adicionarTarefa() {
     const prazo = document.getElementById("prazoInput").value;
 
     if (!nome.trim()) {
-        alert("Digite o nome da tarefa!");
+        alert("Enter the task name!");
         return;
     }
 
@@ -131,7 +131,7 @@ function mostrarTarefas() {
     lista.innerHTML = "";
 
     if (tarefas.length === 0) {
-        lista.innerHTML = "<p>Nenhuma tarefa cadastrada! 🎉</p>";
+        lista.innerHTML = "<p>No tasks added! 🎉</p>";
     }
 
     tarefas.forEach(tarefa => {
@@ -184,7 +184,7 @@ function mostrarTarefasDashboard() {
     container.innerHTML = "";
 
     if (pendentes.length === 0) {
-        container.innerHTML = "<p>Você não tem tarefas pendentes! 🎉</p>";
+        container.innerHTML = "<p>You have no pending tasks! 🎉</p>";
         return;
     }
 
@@ -214,7 +214,7 @@ function mostrarTarefasDashboard() {
 
 
 // ===============================
-// ESTUDOS / NOTAS
+// STUDIES / GRADES
 // ===============================
 
 let notas = JSON.parse(localStorage.getItem("notas")) || [];
@@ -225,7 +225,7 @@ function adicionarNota() {
     const peso = Number(document.getElementById("pesoInput").value);
 
     if (!materia || isNaN(nota) || nota < 0 || nota > 10) {
-        alert("Preencha os dados corretamente!");
+        alert("Fill in the fields properly!");
         return;
     }
 
@@ -264,7 +264,7 @@ function mostrarNotas() {
             <span>
                 <strong>${item.materia}</strong>
                 <br>
-                Nota: ${item.nota} | Peso: ${item.peso}
+                Grade: ${item.nota} | Weight: ${item.peso}
             </span>
 
             <button
@@ -283,7 +283,7 @@ function mostrarNotas() {
         : 0;
 
     document.getElementById("mediaGeral").textContent =
-        media.toFixed(1).replace(".", ",");
+        media.toFixed(1);
 }
 
 function excluirNota(index) {
@@ -331,7 +331,7 @@ function iniciarPomodoro() {
 
             document.getElementById("contadorSessoes").textContent = sessoes;
 
-            alert("Sessão concluída! Hora de descansar. ☕");
+            alert("Session completed! Time to rest. ☕");
 
             tempo = 25 * 60;
             atualizarTimer();
@@ -352,12 +352,12 @@ function resetarPomodoro() {
     atualizarTimer();
 
     document.getElementById("statusPomodoro").textContent =
-        "Hora de focar! 📚";
+        "Time to focus! 📚";
 }
 
 
 // ===============================
-// FINANÇAS
+// FINANCES
 // ===============================
 
 let movimentacoes =
@@ -374,7 +374,7 @@ function adicionarMovimentacao() {
         document.getElementById("tipoFinanceiro").value;
 
     if (!descricao || !valor || valor <= 0) {
-        alert("Preencha os dados corretamente!");
+        alert("Fill in the fields properly!");
         return;
     }
 
@@ -469,7 +469,7 @@ function mostrarFinancas() {
 
 
 // ===============================
-// CALENDÁRIO
+// CALENDAR
 // ===============================
 
 let eventos = JSON.parse(localStorage.getItem("eventos")) || [];
@@ -479,7 +479,7 @@ function adicionarEvento() {
     const nome = document.getElementById("eventoCalendario").value;
 
     if (!data || !nome) {
-        alert("Preencha a data e o evento!");
+        alert("Fill in the date and the event!");
         return;
     }
 
@@ -575,13 +575,13 @@ function atualizarDashboard() {
 
 
 // ===============================
-// FUNÇÕES AUXILIARES
+// HELPER FUNCTIONS
 // ===============================
 
 function formatarMoeda(valor) {
-    return valor.toLocaleString("pt-BR", {
+    return valor.toLocaleString("en-US", {
         style: "currency",
-        currency: "BRL"
+        currency: "USD"
     });
 }
 
@@ -590,12 +590,12 @@ function formatarData(data) {
 
     const partes = data.split("-");
 
-    return `${partes[2]}/${partes[1]}/${partes[0]}`;
+    return `${partes[1]}/${partes[2]}/${partes[0]}`;
 }
 
 
 // ===============================
-// INICIALIZAÇÃO
+// INITIALIZATION
 // ===============================
 
 mostrarTarefas();
