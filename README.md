@@ -35,14 +35,13 @@ cd VidaFacil
 No build step or dependencies required.
 
 ## 📂 Project Structure
-```
 VidaFacil/
 ├── index.html
-├── src/
-│   ├── style.css
+├── style/
+│   └── style.css
+├── script/
 │   └── script.js
 └── README.md
-```
 
 ## 🔒 Privacy
 All data is stored locally in your browser (`localStorage`). Nothing is sent to any server. Clearing your browser data will erase it.
